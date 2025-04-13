@@ -1,0 +1,18 @@
+package com.gec.zhs.dao;
+
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.gec.zhs.entity.pojo.User;
+
+/**
+ * @author zhs
+ * @version 1.0
+ * @date 2025-04-13
+ * @description
+ */
+public interface UserMapper extends BaseMapper<User> {
+
+}
+
+
+
+

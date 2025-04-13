@@ -8,8 +8,17 @@ spring:
     redis:
       host: 127.0.0.1
       port: 6379
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    url: jdbc:mysql://127.0.0.1:3306/chat_ai?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Hong_Kong
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: 123456
 server:
   port: 8080
 logging:
   level:
     org.springframework.ai.chat.client.advisor: debug
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
