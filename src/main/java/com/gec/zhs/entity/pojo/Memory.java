@@ -4,9 +4,12 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.gec.zhs.util.MessageListTypeHandler;
 import lombok.Data;
+import org.springframework.ai.chat.messages.Message;
 
 import java.io.Serializable;
+import java.util.List;
 
 /**
  * @author zhs
@@ -36,7 +39,8 @@ public class Memory implements Serializable {
     /**
      * 
      */
-    private String message;
+    @TableField(typeHandler = MessageListTypeHandler.class)
+    private List<Message> message;
 
     @TableField(exist = false)
     private static final long serialVersionUID = 1L;

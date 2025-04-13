@@ -19,6 +19,7 @@ server:
 logging:
   level:
     org.springframework.ai.chat.client.advisor: debug
+    org.springframework=DEBUG:
 mybatis-plus:
   configuration:
     map-underscore-to-camel-case: true

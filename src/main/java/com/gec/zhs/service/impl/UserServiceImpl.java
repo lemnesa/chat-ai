@@ -8,7 +8,9 @@ import com.gec.zhs.entity.pojo.User;
 import com.gec.zhs.entity.vo.UserVO;
 import com.gec.zhs.exception.ZhsException;
 import com.gec.zhs.service.UserService;
+import com.gec.zhs.util.UserIdContextHolder;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 import com.gec.zhs.dao.UserMapper;
 
@@ -25,6 +27,8 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User>
     @Autowired
     private UserMapper userMapper;
 
+//    @Autowired
+//    private RedisTemplate redisTemplate;
     @Override
     public int register(UserDTO userDTO) {
         if (userDTO.getUsername() == null || userDTO.getPassword() == null) {
@@ -44,9 +48,12 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User>
         queryWrapper.eq(User::getUsername,userDTO.getUsername());
         queryWrapper.eq(User::getPassword,userDTO.getPassword());
         User user = userMapper.selectOne(queryWrapper);
+        System.out.println(user);
         if(user == null){
             throw new ZhsException(401,"没有此用户");
         }
+        UserIdContextHolder.setUserId(user.getId());
+        //redisTemplate.opsForValue().set(user.getId(),user.getId());
         return BeanUtil.copyProperties(user,UserVO.class);
     }
 }
