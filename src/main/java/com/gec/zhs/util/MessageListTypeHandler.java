@@ -19,7 +19,12 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-
+/**
+ * @author zhs
+ * @version 1.0
+ * @date 2025-04-13
+ * @description 自定义转换，将Message列表转换为自定义JSON格式，并保存到数据库中
+ */
 @MappedTypes(List.class)
 public class MessageListTypeHandler extends BaseTypeHandler<List<Message>> {
 

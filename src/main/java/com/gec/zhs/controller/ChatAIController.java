@@ -16,7 +16,7 @@ import static org.springframework.ai.chat.client.advisor.AbstractChatMemoryAdvis
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/ai")
-public class ChatAI {
+public class ChatAIController {
 
     final ChatClient chatClient;
 

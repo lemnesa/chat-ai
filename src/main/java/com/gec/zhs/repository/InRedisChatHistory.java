@@ -1,0 +1,37 @@
+package com.gec.zhs.repository;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.redis.core.StringRedisTemplate;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * @author zhs
+ * @version 1.0
+ * @date 2025-04-14
+ * @description
+ */
+@RequiredArgsConstructor
+//@Component
+public class InRedisChatHistory implements ChatHistoryRepository{
+
+    private final StringRedisTemplate redisTemplate;
+
+    private final static String CHAT_HISTORY_KEY_PREFIX = "chat:history:";
+
+    @Override
+    public void save(String type, String chatId) {
+        redisTemplate.opsForSet().add(CHAT_HISTORY_KEY_PREFIX + type, chatId);
+    }
+
+    @Override
+    public List<String> getChatIds(String type) {
+        Set<String> chatIds = redisTemplate.opsForSet().members(CHAT_HISTORY_KEY_PREFIX + type);
+        if(chatIds == null || chatIds.isEmpty()) {
+            return Collections.emptyList();
+        }
+        return chatIds.stream().sorted(String::compareTo).toList();
+    }
+}
