@@ -11,3 +11,9 @@ dev分支升级成小项目，模拟项目集成SpringAI的场景，使用mysql�
 软件架构说明
 master:springboot3.3.4+jdk17+springAI+Redis7+ollama+deepseek-r1:7b
 dev:springboot3.3.4+jdk17+springAI+mysql8+redis7+mybatis-plus+ollama+deepseek-r1:7b
+
+ps:以上技术框架为master和dev分支的，feature-dev分支拓展为简单的项目简介如下：
+
+使用Langchain4j集成本地部ollama部署的deepseek-r1:7b构建agent智能体，可选阿里云百炼的api，实现RAG、Agent、Function calling等应用，背景是简单的医疗项目，本地的deepseek-r1:7b可选微调版本。
+feature-devdev:springboot3.3.4+jdk17+Langchain4j+mysql8+redis7+mybatis-plus+ollama+deepseek-r1:7b+mongodb
+
