@@ -1,0 +1,32 @@
+server:
+  port: 7071
+
+langchain4j:
+  open-ai:
+    chat-model:
+      #apikey取系统变量设置的apikey
+      api-key: ${DEEP_SEEK_API_KEY}
+      model-name: deepseek-chat
+      log-requests: true
+      log-responses: true
+      base-url: https://api.deepseek.com/v1
+  ollama:
+    chat-model:
+      base-url: localhost:11434
+      #本地微调后的模型
+      model-name: deepseek-r1:7b
+      timeout: PT120s
+      temperature: 0.7
+      log-requests: true
+      log-responses: true
+  community:
+    dashscope:
+      chat-model:
+        #同样为了保护隐私使用系统变量设定好的
+        api-key: ${ALI_API_KEY}
+        model-name: qwen-max
+
+
+logging:
+  level:
+    root: debug
