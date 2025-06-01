@@ -4,7 +4,6 @@ server:
 langchain4j:
   open-ai:
     chat-model:
-      #apikey取系统变量设置的apikey
       api-key: ${DEEP_SEEK_API_KEY}
       model-name: deepseek-chat
       log-requests: true
@@ -20,13 +19,13 @@ langchain4j:
       log-requests: true
       log-responses: true
   community:
+#阿里平台的sdk自动封装base-url
     dashscope:
       chat-model:
-        #同样为了保护隐私使用系统变量设定好的
         api-key: ${ALI_API_KEY}
         model-name: qwen-max
 
 
 logging:
   level:
-    root: debug
+    root: info

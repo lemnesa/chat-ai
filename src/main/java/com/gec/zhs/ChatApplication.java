@@ -3,8 +3,6 @@ package com.gec.zhs;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-import javax.swing.*;
-
 /**
  * @author zhs
  * @version 1.0
