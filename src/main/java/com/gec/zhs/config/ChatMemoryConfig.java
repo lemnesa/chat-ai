@@ -1,6 +1,5 @@
-package com.gec.zhs.memory;
+package com.gec.zhs.config;
 
-import com.alibaba.dashscope.common.Message;
 import dev.langchain4j.memory.ChatMemory;
 import dev.langchain4j.memory.chat.MessageWindowChatMemory;
 import org.springframework.context.annotation.Bean;

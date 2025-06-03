@@ -1,9 +1,8 @@
-package com.gec.zhs.utils;
+package com.gec.zhs.tools;
 
 import dev.langchain4j.agent.tool.P;
 import dev.langchain4j.agent.tool.Tool;
 import dev.langchain4j.agent.tool.ToolMemoryId;
-import dev.langchain4j.service.MemoryId;
 import org.springframework.stereotype.Component;
 
 /**
