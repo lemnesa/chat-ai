@@ -3,7 +3,7 @@ package com.gec.zhs;
 import com.gec.zhs.assistance.Assistance2;
 import com.gec.zhs.assistance.Assistance3;
 import com.gec.zhs.assistance.Assistance4;
-import com.gec.zhs.memory.ChatMemoryConfig;
+import com.gec.zhs.assistance.Assistance5;
 import dev.langchain4j.community.model.dashscope.QwenChatModel;
 import dev.langchain4j.memory.chat.MessageWindowChatMemory;
 import dev.langchain4j.service.AiServices;
@@ -59,8 +59,15 @@ public class ChatMemoryTest {
         System.out.println(a);
         String a2 = assistance4.chat(1, "我是谁");
         System.out.println(a2);
-        String a3 = assistance4.chat(2, "我是谁");
+        String a3 = assistance4.chat(3, "我是谁");
         System.out.println(a3);
     }
 
+    @Autowired
+    private Assistance5 assistance5;
+
+    @Test
+    public void memoryTest3() {
+        System.out.println(assistance5.chat(1, "我是谁"));
+    }
 }

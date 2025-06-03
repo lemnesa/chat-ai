@@ -25,6 +25,10 @@ langchain4j:
         api-key: ${ALI_API_KEY}
         model-name: qwen-max
 
+spring:
+  data:
+    mongodb:
+      uri: mongodb://127.0.0.1:27017/chatMemory
 
 logging:
   level:
