@@ -1,10 +1,13 @@
 package com.gec.zhs.mapper;
 
-import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.gec.zhs.entity.pojo.Appointment;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
 /**
- * @Entity generator.domain.Appointment
+ * @author zhs
+ * @version 1.0
+ * @date 2025-06-03
+ * @description
  */
 public interface AppointmentMapper extends BaseMapper<Appointment> {
 

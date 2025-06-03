@@ -2,8 +2,8 @@ package com.gec.zhs.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.gec.zhs.entity.pojo.Scheduling;
-import com.gec.zhs.mapper.SchedulingMapper;
 import com.gec.zhs.service.SchedulingService;
+import com.gec.zhs.mapper.SchedulingMapper;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -16,12 +16,10 @@ import java.util.List;
  */
 @Service
 public class SchedulingServiceImpl extends ServiceImpl<SchedulingMapper, Scheduling>
-    implements SchedulingService {
+    implements SchedulingService{
 
     @Override
     public boolean queryList() {
-
-
         return false;
     }
 

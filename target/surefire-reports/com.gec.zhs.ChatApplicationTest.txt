@@ -1,0 +1,16 @@
+-------------------------------------------------------------------------------
+Test set: com.gec.zhs.ChatApplicationTest
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 60.074 sec <<< FAILURE!
+com.gec.zhs.ChatApplicationTest.test4()  Time elapsed: 0.001 sec  <<< FAILURE!
+java.lang.NullPointerException: Cannot invoke "dev.langchain4j.community.model.dashscope.QwenChatModel.chat(String)" because "this.qwenChatModel" is null
+	at com.gec.zhs.ChatApplicationTest.test4(ChatApplicationTest.java:64)
+
+com.gec.zhs.ChatApplicationTest.test2()  Time elapsed: 0.001 sec  <<< FAILURE!
+java.lang.NullPointerException: Cannot invoke "dev.langchain4j.model.openai.OpenAiChatModel.chat(String)" because "this.openAiChatModel" is null
+	at com.gec.zhs.ChatApplicationTest.test2(ChatApplicationTest.java:46)
+
+com.gec.zhs.ChatApplicationTest.test3()  Time elapsed: 0 sec  <<< FAILURE!
+java.lang.NullPointerException: Cannot invoke "dev.langchain4j.model.ollama.OllamaChatModel.chat(String)" because "this.ollamaChatModel" is null
+	at com.gec.zhs.ChatApplicationTest.test3(ChatApplicationTest.java:55)
+

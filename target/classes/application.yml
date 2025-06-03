@@ -39,6 +39,13 @@ spring:
 mybatis-plus:
   configuration:
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      capital-mode: true
+      id-type: auto
+      logic-not-delete-value: 0
+      logic-delete-value: 1
+      logic-delete-field: is_deleted
 
 logging:
   level:

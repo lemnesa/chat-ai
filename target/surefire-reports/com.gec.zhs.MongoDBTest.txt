@@ -1,0 +1,16 @@
+-------------------------------------------------------------------------------
+Test set: com.gec.zhs.MongoDBTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 0.043 sec <<< FAILURE!
+com.gec.zhs.MongoDBTest.test1()  Time elapsed: 0.002 sec  <<< FAILURE!
+java.lang.NullPointerException: Cannot invoke "org.springframework.data.mongodb.core.MongoTemplate.findById(Object, java.lang.Class)" because "this.mongoTemplate" is null
+	at com.gec.zhs.MongoDBTest.test1(MongoDBTest.java:37)
+
+com.gec.zhs.MongoDBTest.test2()  Time elapsed: 0.041 sec  <<< FAILURE!
+java.lang.NullPointerException: Cannot invoke "org.springframework.data.mongodb.core.MongoTemplate.upsert(org.springframework.data.mongodb.core.query.Query, org.springframework.data.mongodb.core.query.UpdateDefinition, java.lang.Class)" because "this.mongoTemplate" is null
+	at com.gec.zhs.MongoDBTest.test2(MongoDBTest.java:47)
+
+com.gec.zhs.MongoDBTest.test3()  Time elapsed: 0 sec  <<< FAILURE!
+java.lang.NullPointerException: Cannot invoke "org.springframework.data.mongodb.core.MongoTemplate.remove(org.springframework.data.mongodb.core.query.Query, java.lang.Class)" because "this.mongoTemplate" is null
+	at com.gec.zhs.MongoDBTest.test3(MongoDBTest.java:55)
+

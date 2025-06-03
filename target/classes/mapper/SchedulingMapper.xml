@@ -2,17 +2,23 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="generator.mapper.SchedulingMapper">
+<mapper namespace="com.gec.zhs.mapper.SchedulingMapper">
 
-    <resultMap id="BaseResultMap" type="generator.domain.Scheduling">
+    <resultMap id="BaseResultMap" type="com.gec.zhs.entity.pojo.Scheduling">
             <id property="id" column="id" jdbcType="BIGINT"/>
             <result property="doctorName" column="doctor_name" jdbcType="VARCHAR"/>
             <result property="username" column="username" jdbcType="VARCHAR"/>
             <result property="scheduling" column="scheduling" jdbcType="VARCHAR"/>
+            <result property="date" column="date" jdbcType="TIMESTAMP"/>
+            <result property="name" column="name" jdbcType="VARCHAR"/>
+            <result property="isDeleted" column="is_deleted" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
     </resultMap>
 
     <sql id="Base_Column_List">
         id,doctor_name,username,
-        scheduling
+        scheduling,date,name,
+        is_deleted,create_time,update_time
     </sql>
 </mapper>

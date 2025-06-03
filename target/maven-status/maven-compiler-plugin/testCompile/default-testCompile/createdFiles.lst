@@ -1,0 +1,7 @@
+com\gec\zhs\AiServiceTest.class
+com\gec\zhs\ChatApplicationTest.class
+com\gec\zhs\AppointmentServiceTest.class
+com\gec\zhs\FunctionCallingTest.class
+com\gec\zhs\PromptTest.class
+com\gec\zhs\ChatMemoryTest.class
+com\gec\zhs\MongoDBTest.class

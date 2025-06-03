@@ -43,6 +43,6 @@ class AppointmentServiceTest {
 
     @Test
     void testRemoveById() {
-        appointmentService.removeById(1L);
+        appointmentService.removeById(4L);
     }
 }

@@ -1,10 +1,13 @@
 package com.gec.zhs.mapper;
 
-import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.gec.zhs.entity.pojo.Scheduling;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
 /**
- * @Entity generator.domain.Scheduling
+ * @author zhs
+ * @version 1.0
+ * @date 2025-06-03
+ * @description
  */
 public interface SchedulingMapper extends BaseMapper<Scheduling> {
 
