@@ -29,7 +29,7 @@ public class AppointmentTools {
     private SchedulingService schedulingService;
 
 
-    @Tool(name = "预约挂号", value = "根据参数，先执行工具方法queryDepartment查询是否可预约，并直接给用户回答是否可预约，并让用户确认所有预约信息，用户确认后再进行预约。")
+    @Tool(name = "预约挂号", value = "根据参数，先执行工具方法queryDepartment查询是否可预约,并直接给用户回答是否可预约，并让用户确认所有预约信息，用户确认后再进行预约。如果用户没有提供具体的医生姓名，请从向量存储中找到一位医生。")
     public Result<String> bookAppointment(Appointment appointment) {
         Appointment appointmentDB = appointmentService.queryOne(appointment);
         if (appointmentDB == null) {
@@ -77,20 +77,21 @@ public class AppointmentTools {
         scheduling.setDate(date);
         scheduling.setScheduling(time);
 
-        if (StrUtil.isBlank(doctorName)) {
-            List<Scheduling> schedulingList = schedulingService.queryList(scheduling);
-            if (schedulingList.isEmpty()) {
-                return Result.fail(false);
-            } else return Result.ok(true);
-        }
-
-        if (StrUtil.isNotBlank(doctorName)) {
-            List<Scheduling> schedulingList = schedulingService.queryByDoctorName(doctorName);
-            if (schedulingList.isEmpty()) {
-                return Result.fail(false);
-            } else return Result.ok(true);
-        }
-        return Result.fail(false);
+        //注释掉业务逻辑实现，使用RAG检索增强
+        //RAG->如果用户没有提供具体的医生姓名，请从向量存储中找到一位医生。
+//        if (StrUtil.isBlank(doctorName)) {
+//            List<Scheduling> schedulingList = schedulingService.queryList(scheduling);
+//            if (schedulingList.isEmpty()) {
+//                return Result.fail(false);
+//            } else return Result.ok(true);
+//        }
+//        if (StrUtil.isNotBlank(doctorName)) {
+//            List<Scheduling> schedulingList = schedulingService.queryByDoctorName(doctorName);
+//            if (schedulingList.isEmpty()) {
+//                return Result.fail(false);
+//            } else return Result.ok(true);
+//        }
+        return Result.ok(true);
     }
 
 

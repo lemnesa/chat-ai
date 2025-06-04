@@ -38,19 +38,19 @@
             <version>${knife4j.version}</version>
         </dependency>
 
-<!--        openai规范的，包括deepseek-->
+        <!--        openai规范的，包括deepseek-->
         <dependency>
             <groupId>dev.langchain4j</groupId>
             <artifactId>langchain4j-open-ai-spring-boot-starter</artifactId>
         </dependency>
 
-<!--        ollama,本地模型-->
+        <!--        ollama,本地模型-->
         <dependency>
             <groupId>dev.langchain4j</groupId>
             <artifactId>langchain4j-ollama-spring-boot-starter</artifactId>
         </dependency>
 
-<!--        阿里百炼社区-->
+        <!--        阿里百炼社区-->
         <dependency>
             <groupId>dev.langchain4j</groupId>
             <artifactId>langchain4j-community-dashscope-spring-boot-starter</artifactId>
@@ -93,6 +93,24 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-aop</artifactId>
         </dependency>
+
+        <!--    rag    -->
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-easy-rag</artifactId>
+        </dependency>
+
+        <!--   文档解析器，解析绝大多数类型的文档     -->
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-document-parser-apache-tika</artifactId>
+        </dependency>
+
+        <!--   云存储向量库      -->
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-pinecone</artifactId>
+        </dependency>
     </dependencies>
 
     <dependencyManagement>
@@ -124,9 +142,6 @@
             </dependency>
         </dependencies>
     </dependencyManagement>
-
-
-
 
 
 </project>

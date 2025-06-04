@@ -15,52 +15,52 @@ import java.util.Date;
  * @date 2025-06-03
  * @description
  */
-@TableName(value ="appointment")
+@TableName(value = "appointment")
 public class Appointment implements Serializable {
     /**
-     * 
+     *
      */
     @TableId(type = IdType.AUTO)
     private Long id;
 
     /**
-     * 
+     *
      */
     private String username;
 
     /**
-     * 
+     *
      */
     private String idCard;
 
     /**
-     * 
+     *
      */
     private String department;
 
     /**
-     * 
+     *
      */
     private String date;
 
     /**
-     * 
+     *
      */
     private String time;
 
     /**
-     * 
+     *
      */
     private String doctorName;
 
     /**
-     * 
+     *
      */
     @TableLogic
-    private String isDeleted;
+    private Boolean isDeleted;
 
     /**
-     * 
+     *
      */
 
     @TableField(fill = FieldFill.INSERT)
@@ -68,7 +68,7 @@ public class Appointment implements Serializable {
     private Date createTime;
 
     /**
-     * 
+     *
      */
     @TableField(fill = FieldFill.INSERT_UPDATE)
     @JsonDeserialize(using = LangChainDateDeserializer.class)
@@ -78,140 +78,140 @@ public class Appointment implements Serializable {
     private static final long serialVersionUID = 1L;
 
     /**
-     * 
+     *
      */
     public Long getId() {
         return id;
     }
 
     /**
-     * 
+     *
      */
     public void setId(Long id) {
         this.id = id;
     }
 
     /**
-     * 
+     *
      */
     public String getUsername() {
         return username;
     }
 
     /**
-     * 
+     *
      */
     public void setUsername(String username) {
         this.username = username;
     }
 
     /**
-     * 
+     *
      */
     public String getIdCard() {
         return idCard;
     }
 
     /**
-     * 
+     *
      */
     public void setIdCard(String idCard) {
         this.idCard = idCard;
     }
 
     /**
-     * 
+     *
      */
     public String getDepartment() {
         return department;
     }
 
     /**
-     * 
+     *
      */
     public void setDepartment(String department) {
         this.department = department;
     }
 
     /**
-     * 
+     *
      */
     public String getDate() {
         return date;
     }
 
     /**
-     * 
+     *
      */
     public void setDate(String date) {
         this.date = date;
     }
 
     /**
-     * 
+     *
      */
     public String getTime() {
         return time;
     }
 
     /**
-     * 
+     *
      */
     public void setTime(String time) {
         this.time = time;
     }
 
     /**
-     * 
+     *
      */
     public String getDoctorName() {
         return doctorName;
     }
 
     /**
-     * 
+     *
      */
     public void setDoctorName(String doctorName) {
         this.doctorName = doctorName;
     }
 
     /**
-     * 
+     *
      */
-    public String getIsDeleted() {
+    public Boolean getIsDeleted() {
         return isDeleted;
     }
 
     /**
-     * 
+     *
      */
-    public void setIsDeleted(String isDeleted) {
+    public void setIsDeleted(Boolean isDeleted) {
         this.isDeleted = isDeleted;
     }
 
     /**
-     * 
+     *
      */
     public Date getCreateTime() {
         return createTime;
     }
 
     /**
-     * 
+     *
      */
     public void setCreateTime(Date createTime) {
         this.createTime = createTime;
     }
 
     /**
-     * 
+     *
      */
     public Date getUpdateTime() {
         return updateTime;
     }
 
     /**
-     * 
+     *
      */
     public void setUpdateTime(Date updateTime) {
         this.updateTime = updateTime;
@@ -230,15 +230,15 @@ public class Appointment implements Serializable {
         }
         Appointment other = (Appointment) that;
         return (this.getId() == null ? other.getId() == null : this.getId().equals(other.getId()))
-            && (this.getUsername() == null ? other.getUsername() == null : this.getUsername().equals(other.getUsername()))
-            && (this.getIdCard() == null ? other.getIdCard() == null : this.getIdCard().equals(other.getIdCard()))
-            && (this.getDepartment() == null ? other.getDepartment() == null : this.getDepartment().equals(other.getDepartment()))
-            && (this.getDate() == null ? other.getDate() == null : this.getDate().equals(other.getDate()))
-            && (this.getTime() == null ? other.getTime() == null : this.getTime().equals(other.getTime()))
-            && (this.getDoctorName() == null ? other.getDoctorName() == null : this.getDoctorName().equals(other.getDoctorName()))
-            && (this.getIsDeleted() == null ? other.getIsDeleted() == null : this.getIsDeleted().equals(other.getIsDeleted()))
-            && (this.getCreateTime() == null ? other.getCreateTime() == null : this.getCreateTime().equals(other.getCreateTime()))
-            && (this.getUpdateTime() == null ? other.getUpdateTime() == null : this.getUpdateTime().equals(other.getUpdateTime()));
+                && (this.getUsername() == null ? other.getUsername() == null : this.getUsername().equals(other.getUsername()))
+                && (this.getIdCard() == null ? other.getIdCard() == null : this.getIdCard().equals(other.getIdCard()))
+                && (this.getDepartment() == null ? other.getDepartment() == null : this.getDepartment().equals(other.getDepartment()))
+                && (this.getDate() == null ? other.getDate() == null : this.getDate().equals(other.getDate()))
+                && (this.getTime() == null ? other.getTime() == null : this.getTime().equals(other.getTime()))
+                && (this.getDoctorName() == null ? other.getDoctorName() == null : this.getDoctorName().equals(other.getDoctorName()))
+                && (this.getIsDeleted() == null ? other.getIsDeleted() == null : this.getIsDeleted().equals(other.getIsDeleted()))
+                && (this.getCreateTime() == null ? other.getCreateTime() == null : this.getCreateTime().equals(other.getCreateTime()))
+                && (this.getUpdateTime() == null ? other.getUpdateTime() == null : this.getUpdateTime().equals(other.getUpdateTime()));
     }
 
     @Override

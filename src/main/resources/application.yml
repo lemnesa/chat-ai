@@ -24,6 +24,14 @@ langchain4j:
       chat-model:
         api-key: ${ALI_API_KEY}
         model-name: qwen-max
+      #向量模型
+      embedding-model:
+        api-key: ${ALI_API_KEY}
+        model-name: text-embedding-v3
+#云向量库
+pinecone:
+  api-key: ${PINECONE_API_KEY}
+
 
 spring:
   data:

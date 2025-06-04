@@ -51,7 +51,7 @@ public class Scheduling implements Serializable {
      * 
      */
     @TableLogic
-    private String isDeleted;
+    private Boolean isDeleted;
 
     /**
      * 
@@ -158,14 +158,14 @@ public class Scheduling implements Serializable {
     /**
      * 
      */
-    public String getIsDeleted() {
+    public Boolean getIsDeleted() {
         return isDeleted;
     }
 
     /**
      * 
      */
-    public void setIsDeleted(String isDeleted) {
+    public void setIsDeleted(Boolean isDeleted) {
         this.isDeleted = isDeleted;
     }
 
