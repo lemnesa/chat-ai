@@ -1,6 +1,9 @@
 package com.gec.zhs.entity.pojo;
 
 import com.baomidou.mybatisplus.annotation.*;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.gec.zhs.utils.LangChainDateDeserializer;
 import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.io.Serializable;
@@ -59,13 +62,16 @@ public class Appointment implements Serializable {
     /**
      * 
      */
+
     @TableField(fill = FieldFill.INSERT)
+    @JsonDeserialize(using = LangChainDateDeserializer.class)
     private Date createTime;
 
     /**
      * 
      */
     @TableField(fill = FieldFill.INSERT_UPDATE)
+    @JsonDeserialize(using = LangChainDateDeserializer.class)
     private Date updateTime;
 
     @TableField(exist = false)

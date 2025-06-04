@@ -13,7 +13,9 @@ import java.util.List;
  */
 public interface SchedulingService extends IService<Scheduling> {
 
-    boolean queryList();
+    List<Scheduling> queryList(Scheduling scheduling);
 
     List<Scheduling> queryByDoctorName(String doctorName);
+    List<Scheduling> queryListByPage();
+
 }

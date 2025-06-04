@@ -1,6 +1,9 @@
 package com.gec.zhs.entity.pojo;
 
 import com.baomidou.mybatisplus.annotation.*;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.gec.zhs.utils.LangChainDateDeserializer;
 
 import java.io.Serializable;
 import java.util.Date;
@@ -37,7 +40,7 @@ public class Scheduling implements Serializable {
     /**
      * 
      */
-    private Date date;
+    private String date;
 
     /**
      * 科室名称
@@ -53,14 +56,17 @@ public class Scheduling implements Serializable {
     /**
      * 
      */
+    @JsonDeserialize(using = LangChainDateDeserializer.class)
     @TableField(fill = FieldFill.INSERT)
     private Date createTime;
 
     /**
      * 
      */
+    @JsonDeserialize(using = LangChainDateDeserializer.class)
     @TableField(fill = FieldFill.INSERT_UPDATE)
     private Date updateTime;
+
 
     @TableField(exist = false)
     private static final long serialVersionUID = 1L;
@@ -124,14 +130,14 @@ public class Scheduling implements Serializable {
     /**
      * 
      */
-    public Date getDate() {
+    public String getDate() {
         return date;
     }
 
     /**
      * 
      */
-    public void setDate(Date date) {
+    public void setDate(String date) {
         this.date = date;
     }
 

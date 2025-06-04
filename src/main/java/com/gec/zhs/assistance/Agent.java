@@ -16,7 +16,7 @@ import dev.langchain4j.service.spring.AiServiceWiringMode;
         wiringMode = AiServiceWiringMode.EXPLICIT,
         chatModel = "qwenChatModel",
         chatMemoryProvider = "chatMemoryProvider",
-        tools = {"calculatorTools"})
+        tools = {"calculatorTools","appointmentTools","schedulingTools"})
 public interface Agent {
 
     @SystemMessage(fromResource = "Agent-prompt-template.txt")

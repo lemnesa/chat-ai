@@ -3,7 +3,7 @@ package com.gec.zhs.utils;
 /**
  * @author zhs
  * @version 1.0
- * @date 2025-04-13
+ * @date 2025-06-03
  * @description
  */
 public enum ResultCodeEnum {

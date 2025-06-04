@@ -1,6 +1,9 @@
 package com.gec.zhs.entity.pojo;
 
 import com.baomidou.mybatisplus.annotation.*;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.gec.zhs.utils.LangChainDateDeserializer;
 
 import java.io.Serializable;
 import java.util.Date;
@@ -38,12 +41,14 @@ public class User implements Serializable {
     /**
      * 
      */
+    @JsonDeserialize(using = LangChainDateDeserializer.class)
     @TableField(fill = FieldFill.INSERT)
     private Date createTime;
 
     /**
      * 
      */
+    @JsonDeserialize(using = LangChainDateDeserializer.class)
     @TableField(fill = FieldFill.INSERT_UPDATE)
     private Date updateTime;
 
