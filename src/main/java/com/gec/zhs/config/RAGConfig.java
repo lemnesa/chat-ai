@@ -27,32 +27,9 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class RAGConfig {
 
-    @Autowired
-    private EmbeddingModel embeddingModel;
-
-    //pinecone云存储向量库配置
-    @Bean
-    public EmbeddingStore<TextSegment> embeddingStore() {
-        return PineconeEmbeddingStore.builder()
-                //使用系统变量设置好的
-                .apiKey(System.getenv("PINECONE_API_KEY"))
-                //远程向量库名称
-                .index("chat-ai-index")
-                //默认的向量库空间
-                .nameSpace("__default__")
-                .createIndex(PineconeServerlessIndexConfig.builder()
-                        //指定索引部署在 AWS 云服务上。
-                        .cloud("AWS")
-                        //指定索引所在的 AWS 区域为 us-east-1。
-                        .region("us-east-1")
-                        //指定索引的向量维度，该维度与 embeddedModel 生成的向量维度相同
-                        .dimension(embeddingModel.dimension())
-                        .build())
-                .build();
-    }
 
     //RAG配置
-    @Bean
+    @Bean(name = "contentRetriever")
     public ContentRetriever contentRetriever() {
         //1.加载并解析文件
         Document document = FileSystemDocumentLoader.loadDocument("D:\\学习-Java\\第五阶段\\java+ai\\knowledge\\口腔科.md", new ApacheTikaDocumentParser());
@@ -60,9 +37,8 @@ public class RAGConfig {
         Document document2 = FileSystemDocumentLoader.loadDocument("D:\\学习-Java\\第五阶段\\java+ai\\knowledge\\医院信息.md", new ApacheTikaDocumentParser());
         Document document3 = FileSystemDocumentLoader.loadDocument("D:\\学习-Java\\第五阶段\\java+ai\\knowledge\\科室信息.md", new ApacheTikaDocumentParser());
         //2.创建向量库
-        //EmbeddingStore<TextSegment> embeddingStore = new InMemoryEmbeddingStore<>();
-        //使用远程向量库
-        EmbeddingStore<TextSegment> embeddingStore = this.embeddingStore();
+        EmbeddingStore<TextSegment> embeddingStore = new InMemoryEmbeddingStore<>();
+
         //3.文档分割器
         DocumentByParagraphSplitter documentByParagraphSplitter = new DocumentByParagraphSplitter(300, 30, new HuggingFaceTokenizer());
         //4.向量化、文档分割

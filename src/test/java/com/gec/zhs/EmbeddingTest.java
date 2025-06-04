@@ -1,8 +1,10 @@
 package com.gec.zhs;
 
 import dev.langchain4j.data.embedding.Embedding;
+import dev.langchain4j.data.segment.TextSegment;
 import dev.langchain4j.model.embedding.EmbeddingModel;
 import dev.langchain4j.model.output.Response;
+import dev.langchain4j.store.embedding.EmbeddingStore;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -27,4 +29,24 @@ public class EmbeddingTest {
         System.out.println(embeddingResponse.content().vector().length);
     }
 
+    @Autowired
+    private EmbeddingStore embeddingStore;
+
+    @Test
+    public void embeddingTest(){
+        TextSegment segment = TextSegment.from("pinecone远程向量库测试");
+        Embedding content = embeddedModel.embed(segment).content();
+
+        TextSegment  segment1 = TextSegment.from("RAG外挂向量库");
+        Embedding content1 = embeddedModel.embed(segment1).content();
+
+        embeddingStore.add(content,segment);
+        embeddingStore.add(content1,  segment1);
+    }
+
+
+    @Test
+    public void testAPIKEY(){
+        System.out.println(System.getenv("PINECONE_API_KEY"));
+    }
 }
