@@ -5,6 +5,17 @@ Java+AI的医疗智能体项目。
 
 框架变更：springAI->langchain4j
 
+RAG使用混合搜索（向量+全文检索），实现文本向量维度数字信息、文本内容的检索、切割、转化、存储等功能（pinecone）。
+
+deepseek-r1：7b模型微调版本本地调试，不做上传。
+
+
 其他技术：
 
 springboot3+mybatis-plus3+vue3+jdk17+knif4j(4.3.0版本)+redis+mysql+mongodb。
+
+ps：持续更新中
+
+向量数据：
+car的向量数据为(4,1,1,5)
+![输入图片说明](image.png)
