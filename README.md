@@ -16,6 +16,8 @@ ps:以上技术框架为master和dev分支的，feature-dev分支拓展为Java+A
 
 使用Langchain4j集成本地部ollama部署的deepseek-r1:7b构建agent智能体，可选阿里云百炼的api、符合openai规范的api（包含deepseek），实现RAG、Agent、Function calling等应用
 
+RAG使用混合搜索（向量+全文检索），集成阿里千问的text-embedding-v3向量模型，集成pinecone云存储向量库外挂知识库，实现文本向量维度数字信息、文本内容的检索、切割、转化、存储等功能。
+
 背景是医疗项目，本地的deepseek-r1:7b可选微调版本。
 
 feature-devdev:springboot3.3.4+jdk17+Langchain4j+mysql8+redis7+mybatis-plus+ollama+deepseek-r1:7b+mongodb
