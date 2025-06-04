@@ -14,10 +14,11 @@ dev:springboot3.3.4+jdk17+springAI+mysql8+redis7+mybatis-plus+ollama+deepseek-r1
 
 ps:以上技术框架为master和dev分支的，feature-dev分支拓展为Java+AI智能体应用项目的项目简介如下：
 
-使用Langchain4j集成本地部ollama部署的deepseek-r1:7b构建agent智能体，可选阿里云百炼的api，实现RAG、Agent、Function calling等应用
+使用Langchain4j集成本地部ollama部署的deepseek-r1:7b构建agent智能体，可选阿里云百炼的api、符合openai规范的api（包含deepseek），实现RAG、Agent、Function calling等应用
 
 背景是医疗项目，本地的deepseek-r1:7b可选微调版本。
 
 feature-devdev:springboot3.3.4+jdk17+Langchain4j+mysql8+redis7+mybatis-plus+ollama+deepseek-r1:7b+mongodb
 
 ps2:未来说不定会集成MCP
+ps3:持续更新ing
