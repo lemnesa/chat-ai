@@ -15,8 +15,8 @@ import reactor.core.publisher.Flux;
  */
 @AiService(
         wiringMode = AiServiceWiringMode.EXPLICIT,
-        chatModel = "qwenChatModel",
-        //streamingChatModel = "qwenStreamingChatModel",
+        //chatModel = "qwenChatModel",
+        streamingChatModel = "qwenStreamingChatModel",
         chatMemoryProvider = "chatMemoryProvider",
         tools = {"calculatorTools","appointmentTools","schedulingTools"},
         contentRetriever = "contentRetriever")
