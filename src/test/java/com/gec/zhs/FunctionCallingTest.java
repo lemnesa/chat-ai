@@ -4,6 +4,7 @@ import com.gec.zhs.assistance.Agent;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import reactor.core.publisher.Flux;
 
 /**
  * @author zhs
@@ -19,7 +20,7 @@ public class FunctionCallingTest {
 
     @Test
     public void functionCallingTest(){
-        String answer = agent.chat(10L, "请计算1 + 2，114514的平方根是多少？");
+        Flux<String> answer = agent.chat(10L, "请计算1 + 2，114514的平方根是多少？");
         System.out.println(answer);
     }
 }

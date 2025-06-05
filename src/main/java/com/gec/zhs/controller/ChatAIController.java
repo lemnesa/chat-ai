@@ -6,6 +6,7 @@ import com.gec.zhs.utils.Result;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+import reactor.core.publisher.Flux;
 
 /**
  * @author zhs
@@ -20,9 +21,9 @@ public class ChatAIController {
     @Autowired
     private Agent agent;
 
-    @PostMapping("/chat")
-    public Result<String> chat(@RequestBody AgentChatMessages agentChatMessages){
-        return Result.ok(agent.chat(agentChatMessages.getMemoryId(),agentChatMessages.getMessage()));
+    @PostMapping(value = "/chat",produces = "text/stream;charset=utf-8")
+    public Flux<String> chat(@RequestBody AgentChatMessages agentChatMessages){
+        return agent.chat(agentChatMessages.getMemoryId(),agentChatMessages.getMessage());
     }
 
 }

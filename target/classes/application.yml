@@ -28,6 +28,10 @@ langchain4j:
       embedding-model:
         api-key: ${ALI_API_KEY}
         model-name: text-embedding-v3
+      #streaming输出的模型
+      streaming-chat-model:
+        api-key: {ALI_API_KEY}
+        model-name: qwen-plus
 #云向量库
 pinecone:
   api-key: ${PINECONE_API_KEY}
