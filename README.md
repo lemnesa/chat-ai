@@ -1,5 +1,9 @@
 # ChatAI
 
+分支介绍：
+feature/dev  springboot3+jdk17+langchain4j1.0.0-beta3版本的Agent医疗智能体项目
+cloud-dev    升级微服务，使用springcloud2023的版本，解决升级带来的依赖冲突和nacos配置中心引入方式更改，langchain4j升级为1.3.0版本，引入MCP
+
 #### 介绍
 spring-AI集成本地ollama部署的deepseek-r1:7b模型开发的聊天对话模型，可以普通聊天，上传文件聊天；拥有聊天记忆和聊天历史记录。
 
