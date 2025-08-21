@@ -1,0 +1,30 @@
+# springcloud2023已经完全废弃bootstrap及相关体系用法
+spring:
+  application:
+    name: ai-assistant
+  config:
+    activate:
+      on-profile: dev
+    import: bootstrap2.yaml
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  cloud:
+
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+        group: langchain4j-study01
+        namespace: 433137ec-c49f-4df2-a91e-fd41caa50897
+      config:
+        group: langchain4j-study01
+        namespace: 433137ec-c49f-4df2-a91e-fd41caa50897
+        server-addr: localhost:8848
+        file-extension: yml
+        shared-configs:
+          - ai-assistant-dev.yml
+    openfeign:
+      circuitbreaker:
+        enabled: true
+      okhttp:
+        enabled: true

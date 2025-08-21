@@ -1,0 +1,36 @@
+#server:
+#  port: 9092
+spring:
+  application:
+    name: doctor
+  profiles:
+    active: dev
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  config:
+    import:
+      - nacos:doctor-dev.yml?refresh-enable=true&group=langchain4j-study01&namespace=433137ec-c49f-4df2-a91e-fd41caa50897
+  cloud:
+    #    nacos:
+    #      discovery:
+    #        server-addr: localhost:8848
+    #        group: langchain4j-study01
+    #        namespace: 433137ec-c49f-4df2-a91e-fd41caa50897
+    #      config:
+    #        group: langchain4j-study01
+    #        namespace: 433137ec-c49f-4df2-a91e-fd41caa50897
+    #        server-addr: localhost:8848
+    #        file-extension: yml
+    #        shared-configs:
+    #          - doctor-dev.yml
+    #          -${spring.application.name}-${spring.config.activate.on-profile}.${spring.cloud.nacos.config.file-extension}
+    openfeign:
+      circuitbreaker:
+        enabled: true
+      okhttp:
+        enabled: true
+logging:
+  level:
+    web: debug
+    ai.langchain4j: debug

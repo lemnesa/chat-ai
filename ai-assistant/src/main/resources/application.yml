@@ -1,0 +1,70 @@
+spring:
+  application:
+    name: ai-assistant
+  profiles:
+    active: dev
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  config:
+    import:
+      - nacos:ai-assistant-dev.yml?refresh-enable=true&group=langchain4j-study01&namespace=433137ec-c49f-4df2-a91e-fd41caa50897
+  cloud:
+    openfeign:
+      circuitbreaker:
+        enabled: true
+      okhttp:
+        enabled: true
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/ai-assistant
+      database: ai-assistant
+    #    改为import方式拉取nacos
+    #    nacos:
+    #      discovery:
+    #        server-addr: localhost:8848
+    #        group: langchain4j-study01
+    #        namespace: 433137ec-c49f-4df2-a91e-fd41caa50897
+    #      config:
+    #        group: langchain4j-study01
+    #        namespace: 433137ec-c49f-4df2-a91e-fd41caa50897
+    #        server-addr: localhost:8848
+    #        file-extension: yml
+    #        shared-configs:
+    ##         - ${spring.application.name}-${spring.application.avtivate.on-profile}.${spring.cloud.nacos.config.file-extension}
+    #          - ${spring.application.name}-${spring.application.profiles.active}.${spring.cloud.nacos.config.file-extension}
+
+#
+#      - nacos:${spring.application.name}.${spring.cloud.nacos.config.file-extension}?refresh-enable=true&group=${spring.cloud.nacos.config.group}&namespace=${spring.cloud.nacos.config.namespace}
+#langchain4j:
+#  ollama:
+#    chat-model:
+#      base-url: localhost:11434
+#      model-name: deepseek-r1:7b
+#      timeout: PT120s
+#      temperature: 0.7
+#      log-responses: true
+#      log-requests: true
+#  open-ai:
+#    chat-model:
+#      api-key: ${DEEP_SEEK_API_KEY}
+#      model-name: deepseek-chat
+#      base-url: https://api.deepseek.com/v1
+#      timeout: PT120s
+#      temperature: 0.7
+#      max-tokens: 1024
+#      max-retries: 3
+#      log-responses: true
+#      log-requests: true
+#  community:
+#    dashscope:
+#      chat-model:
+#        model-name: qwen-plus
+#        api-key: ${DASH_SCOPE_API_KEY}
+#        timeout: PT120s
+#        max-tokens: 1024
+#      embedding-model:
+#        api-key: ${DASH_SCOPE_API_KEY}
+#        model-name: qwen-embedding-v1
+#        timeout: PT120s
+#        max-retries: 3
