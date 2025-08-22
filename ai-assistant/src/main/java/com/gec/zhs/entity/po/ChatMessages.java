@@ -15,8 +15,8 @@ import org.springframework.data.mongodb.core.mapping.Document;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@Document("chat_memory")
-public class ChatMemoryDocument {
+@Document("chat_message")
+public class ChatMessages {
     @Id
     private Object id;
 
