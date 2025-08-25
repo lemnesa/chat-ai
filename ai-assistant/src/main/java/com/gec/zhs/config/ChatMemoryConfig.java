@@ -21,10 +21,11 @@ public class ChatMemoryConfig {
     private MongoDBChatStore mongoDBChatStore;
 
     @Bean
-    public ChatMemoryProvider chatMemoryProvider() {
-        return id -> MessageWindowChatMemory.builder()
-                .id(id)
+    public ChatMemoryProvider chatMemoryProvider(){
+        return memoryId -> MessageWindowChatMemory
+                .builder()
                 .maxMessages(100)
+                .id(memoryId)
                 .chatMemoryStore(mongoDBChatStore)
                 .build();
     }

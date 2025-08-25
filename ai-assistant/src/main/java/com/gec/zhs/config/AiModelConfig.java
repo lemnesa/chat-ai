@@ -10,7 +10,7 @@ import org.springframework.context.annotation.Configuration;
  * @author zhs
  * @version 1.0
  * @date 2025-08-18
- * @description
+ * @description 低级的ai模型配置注入，只需要使用langchain4j代理配置好chatmodel的接口即可
  */
 @Configuration
 public class AiModelConfig {

@@ -20,7 +20,7 @@ public class ChatMessages {
     @Id
     private Object id;
 
-    private String messageId;
+    private String memoryId;
 
     private String message;
 
