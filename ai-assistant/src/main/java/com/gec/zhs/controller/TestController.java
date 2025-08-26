@@ -48,6 +48,6 @@ public class TestController {
 
     @RequestMapping("/chat3")
     public String chat3(@RequestParam(value ="message") String message) {
-        return aiAssistant.chat(message);
+        return aiAssistant.agentChat(21,message);
     }
 }

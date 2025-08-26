@@ -12,5 +12,5 @@ import org.springframework.stereotype.Component;
  */
 @Component
 @FeignClient(name = "ai-assistant",fallbackFactory = AiAssistantClientFallback.class)
-public class AiAssistantClient {
+public interface AiAssistantClient {
 }

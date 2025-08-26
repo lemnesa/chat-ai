@@ -12,6 +12,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 @FeignClient(name = "user",fallbackFactory = UserClientFallback.class)
-public class UserClient {
+public interface UserClient {
 
 }

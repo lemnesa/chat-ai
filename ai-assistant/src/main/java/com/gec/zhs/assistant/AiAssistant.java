@@ -27,9 +27,16 @@ public interface AiAssistant {
     @SystemMessage("你是一个高校研发出来的ai，需要帮助学生们解决他们的问题,今天是{{current_date}}")
     String memoryChat(@MemoryId String memoryId, @UserMessage String message);
 
-    @SystemMessage("my-prompt.text")
+    @SystemMessage(fromResource = "my-prompt.text")
     @UserMessage("你是我的好朋友，用潮汕话来回答我的问题,{{message}}")
     String promptChat(@MemoryId Integer memoryId, @V("message") String message);
 
+
+    @SystemMessage(fromResource = "my-prompt.text")
+    @UserMessage(fromResource = "user-promtp.txt")
+    String promptChat2(@MemoryId Integer memoryId, @V("message") String message);
+
+    @SystemMessage(fromResource = "Agent-prompt-template.txt")
+    String agentChat(@MemoryId Integer memoryId,@UserMessage String message);
 
 }

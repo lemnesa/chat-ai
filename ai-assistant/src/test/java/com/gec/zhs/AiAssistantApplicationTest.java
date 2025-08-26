@@ -115,4 +115,15 @@ public class AiAssistantApplicationTest {
         System.out.println(s);
     }
 
+
+    @Test
+    public void test10(){
+        System.out.println(aiAssistant.promptChat2(12, "你是谁，今天几号了，1+1等于几"));
+    }
+
+
+    @Test
+    public void test11(){
+        System.out.println(aiAssistant.agentChat(99, "1+1等于多少，3290894的平方根是多少"));
+    }
 }
