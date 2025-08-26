@@ -9,12 +9,12 @@ spring:
   config:
     import:
       - nacos:ai-assistant-dev.yml?refresh-enable=true&group=langchain4j-study01&namespace=433137ec-c49f-4df2-a91e-fd41caa50897
-  cloud:
-    openfeign:
-      circuitbreaker:
-        enabled: true
-      okhttp:
-        enabled: true
+#  cloud:
+#    openfeign:
+#      circuitbreaker:
+#        enabled: true
+#      okhttp:
+#        enabled: true
   data:
     mongodb:
       uri: mongodb://localhost:27017/ai-assistant
@@ -68,3 +68,34 @@ spring:
 #        model-name: qwen-embedding-v1
 #        timeout: PT120s
 #        max-retries: 3
+# 添加 Resilience4j 熔断器配置
+#resilience4j:
+#  circuitbreaker:
+#    instances:
+#      doctor:  # 对应 FeignClient 的 contextId
+#        failure-rate-threshold: 50  # 失败率阈值50%
+#        wait-duration-in-open-state: 5s  # 熔断器打开状态等待时间
+#        sliding-window-size: 10  # 滑动窗口大小
+#        minimum-number-of-calls: 3  # 最小调用次数（降低以便测试）
+#        permitted-number-of-calls-in-half-open-state: 3  # 半开状态允许调用次数
+#        automatic-transition-from-open-to-half-open-enabled: true
+#        record-exceptions:
+#          - java.net.ConnectException
+#          - java.net.SocketTimeoutException
+#          - feign.RetryableException
+#          - com.alibaba.nacos.api.exception.NacosException
+#          - feign.FeignException
+#          - java.lang.RuntimeException
+#  retry:
+#    instances:
+#      doctor:
+#        max-attempts: 3
+#        wait-duration: 1s
+
+# 添加日志配置用于调试
+logging:
+  level:
+    io.github.resilience4j: DEBUG
+    org.springframework.cloud.openfeign: DEBUG
+    com.gec.zhs.client: DEBUG
+    com.gec.zhs.fallback: DEBUG

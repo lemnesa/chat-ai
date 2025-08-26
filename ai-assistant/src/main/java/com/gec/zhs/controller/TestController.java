@@ -1,7 +1,10 @@
 package com.gec.zhs.controller;
 
 import com.gec.zhs.assistant.AiAssistant;
+import com.gec.zhs.client.DoctorClient;
 import com.gec.zhs.config.PropertiesConfig;
+import com.gec.zhs.entity.dto.AppointmentDto;
+import com.gec.zhs.utils.Result;
 import dev.langchain4j.community.model.dashscope.QwenChatModel;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -49,5 +52,15 @@ public class TestController {
     @RequestMapping("/chat3")
     public String chat3(@RequestParam(value ="message") String message) {
         return aiAssistant.agentChat(21,message);
+    }
+
+    @Autowired
+    private DoctorClient doctorClient;
+
+    @RequestMapping("/chat4")
+    public Result<AppointmentDto> chat4(@RequestParam(value ="message") String message) {
+        Result<AppointmentDto> appointmentDtoResult = doctorClient.get(1L);
+        AppointmentDto data = appointmentDtoResult.getData();
+        return Result.ok(data);
     }
 }

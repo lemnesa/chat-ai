@@ -19,7 +19,7 @@ import org.springframework.context.annotation.Bean;
 @AiService(wiringMode = AiServiceWiringMode.EXPLICIT,
         chatModel = "qwenChatModel",
         chatMemoryProvider = "chatMemoryProvider",
-        tools = {"calculatedTools"})
+        tools = {"calculatedTools", "appointmentTools"})
 public interface AiAssistant {
 
     String chat(String message);

@@ -55,6 +55,10 @@ public class Result<T> {
         return build(resultCodeEnum);
     }
 
+    public static<T> Result fail(T data){
+        return build(data, ResultCodeEnum.FAIL);
+    }
+
     public static Result fail(Integer code, String msg){
         return build(code, msg);
     }

@@ -3,6 +3,8 @@ package com.gec.zhs.entity.dto;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.gec.zhs.utils.LangChainDateDeserializer;
 import lombok.Data;
 
 import java.util.Date;
@@ -59,11 +61,13 @@ public class AppointmentDto {
     /**
      *
      */
+    @JsonDeserialize(using = LangChainDateDeserializer.class)
     private Date createTime;
 
     /**
      *
      */
+    @JsonDeserialize(using = LangChainDateDeserializer.class)
     private Date updateTime;
 
 

@@ -7,6 +7,8 @@ import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import java.util.List;
+
 /**
  * @author zhs
  * @version 1.0
@@ -14,21 +16,22 @@ import org.springframework.web.bind.annotation.RequestMapping;
  * @description
  */
 @Component
-@FeignClient(name = "doctor",fallbackFactory = DoctorClientFallback.class,path = "/appointment")
+@FeignClient(name = "doctor", contextId = "doctor", fallbackFactory = DoctorClientFallback.class, path = "/appointment")
 public interface DoctorClient {
     @RequestMapping("/list")
-    public Result list();
+    public Result<List<AppointmentDto>> list();
 
     @RequestMapping("/get")
-    public Result get(Long id);
+    public Result<AppointmentDto> get(Long id);
 
     @RequestMapping("/update")
-    public Result update(AppointmentDto appointment);
+    public Result<Boolean> update(AppointmentDto appointment);
 
     @RequestMapping("/delete")
-    public Result delete(Long id);
+    public Result<Boolean> delete(Long id);
 
     @RequestMapping("/add")
-    public Result add(AppointmentDto appointment);
-
+    public Result<Boolean> add(AppointmentDto appointment);
+    @RequestMapping("/queryOne")
+    Result<AppointmentDto> queryOne(AppointmentDto appointment);
 }
