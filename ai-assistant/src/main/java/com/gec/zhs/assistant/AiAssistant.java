@@ -19,7 +19,8 @@ import org.springframework.context.annotation.Bean;
 @AiService(wiringMode = AiServiceWiringMode.EXPLICIT,
         chatModel = "qwenChatModel",
         chatMemoryProvider = "chatMemoryProvider",
-        tools = {"calculatedTools", "appointmentTools"})
+        tools = {"calculatedTools", "appointmentTools"},
+        contentRetriever = "contentRetriever")
 public interface AiAssistant {
 
     String chat(String message);
@@ -37,6 +38,6 @@ public interface AiAssistant {
     String promptChat2(@MemoryId Integer memoryId, @V("message") String message);
 
     @SystemMessage(fromResource = "Agent-prompt-template.txt")
-    String agentChat(@MemoryId Integer memoryId,@UserMessage String message);
+    String agentChat(@MemoryId Integer memoryId, @UserMessage String message);
 
 }

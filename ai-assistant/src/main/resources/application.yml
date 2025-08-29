@@ -65,9 +65,12 @@ spring:
 #        max-tokens: 1024
 #      embedding-model:
 #        api-key: ${DASH_SCOPE_API_KEY}
-#        model-name: qwen-embedding-v1
+#        model-name: text-embedding-v1
 #        timeout: PT120s
 #        max-retries: 3
+#      language-model:
+#        model-name: qwen-plus
+#        api-key: ${DASH_SCOPE_API_KEY}
 # 添加 Resilience4j 熔断器配置
 #resilience4j:
 #  circuitbreaker:

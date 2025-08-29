@@ -28,6 +28,36 @@ spring:
     openfeign:
       circuitbreaker:
         enabled: true
+        group:
+          enabled: true
       okhttp:
         enabled: true
+
+
+resilience4j:
+  retry:
+    instances:
+      user:
+        max-attempts: 3
+        wait-duration: 1s
+    retry-aspect-order: 1
+  circuitbreaker:
+    instances:
+      user:
+        sliding-window-type: time_based
+        sliding-window-size: 10
+        minimum-number-of-calls: 3
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 5s
+        permitted-number-of-calls-in-half-open-state: 3
+        automatic-transition-from-open-to-half-open-enabled: true
+        record-exceptions:
+          - java.lang.Throwable
+          - java.lang.Exception
+          - java.lang.RuntimeException
+    circuit-breaker-aspect-order: 2
+
+
+
+
 

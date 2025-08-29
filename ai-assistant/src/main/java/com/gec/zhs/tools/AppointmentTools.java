@@ -18,7 +18,8 @@ public class AppointmentTools {
 
     @Autowired
     private DoctorClient doctorClient;
-    @Tool(name = "预约挂号", value = "根据参数，先执行工具方法queryDepartment查询是否可预约,并直接给用户回答是否可预约，并让用户确认所有预约信息，用户确认后再进行预约。")
+    @Tool(name = "预约挂号", value = "根据参数，先执行工具方法queryDepartment查询是否可预约,并直接给用户回答是否可预约，并让用户确认所有预约信息，用户确认后再进行预约," +
+            "如果用户预约的时候没有指定医生，从pinecone存储的RAG向量库拿出一个存入sql")
     public Result<String>bookAppointment(AppointmentDto appointmentDto){
         Result<AppointmentDto> appointmentDtoResult = doctorClient.get(appointmentDto.getId());
         AppointmentDto data = appointmentDtoResult.getData();
